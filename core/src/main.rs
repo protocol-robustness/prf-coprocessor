@@ -10,7 +10,9 @@ use std::io::{self, Read};
 fn main() {
     // Conformance evaluates public outputs without requiring proof commitments.
     // The default CLI remains strict and requires all committed bindings.
-    let evaluation_only = std::env::args().skip(1).any(|arg| arg == "--evaluation-only");
+    let evaluation_only = std::env::args()
+        .skip(1)
+        .any(|arg| arg == "--evaluation-only");
 
     let mut input = String::new();
     if let Err(e) = io::stdin().read_to_string(&mut input) {
