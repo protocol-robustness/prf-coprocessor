@@ -2801,7 +2801,7 @@ dependencies = [
 [[package]]
 name = "prf-pro-rata-allocation"
 version = "0.1.0-rc.1"
-source = "git+https://github.com/protocol-robustness/prf-pro-rata-allocation.git?rev=0b7b2a8badbaa2c345e8b9626aa68907510fc52f#0b7b2a8badbaa2c345e8b9626aa68907510fc52f"
+source = "git+https://github.com/protocol-robustness/prf-pro-rata-allocation.git?rev=cf38de1ea4ef03654ee3de8bead56c32ef078b10#cf38de1ea4ef03654ee3de8bead56c32ef078b10"
 dependencies = [
  "hex",
  "num-bigint 0.4.8",
@@ -2809,6 +2809,7 @@ dependencies = [
  "num-traits",
  "prf-canonical-codec",
  "sha2",
+ "sha3",
 ]
 
 [[package]]
