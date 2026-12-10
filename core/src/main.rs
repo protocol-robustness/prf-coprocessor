@@ -8,6 +8,10 @@ use allocation_kernel::{json_projection, kernel};
 use std::io::{self, Read};
 
 fn main() {
+    // Conformance evaluates public outputs without requiring proof commitments.
+    // The default CLI remains strict and requires all committed bindings.
+    let evaluation_only = std::env::args().skip(1).any(|arg| arg == "--evaluation-only");
+
     let mut input = String::new();
     if let Err(e) = io::stdin().read_to_string(&mut input) {
         eprintln!("allocation-kernel: failed to read stdin: {}", e);
@@ -37,7 +41,12 @@ fn main() {
             std::process::exit(1);
         }
         Ok(ctx) => {
-            let committed = match kernel::parse_committed_for_proving(&parsed) {
+            let committed_result = if evaluation_only {
+                kernel::parse_committed(&parsed)
+            } else {
+                kernel::parse_committed_for_proving(&parsed)
+            };
+            let committed = match committed_result {
                 Ok(c) => c,
                 Err(e) => {
                     eprintln!("allocation-kernel: rejected: {}", e);
