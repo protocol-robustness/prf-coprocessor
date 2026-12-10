@@ -127,7 +127,7 @@ pub fn run_kernel(
                 assertions
                     .iter()
                     .map(|a| {
-                        CanonValue::map(vec![
+                        let mut assertion = vec![
                             (
                                 CanonValue::keyword("assertion/id"),
                                 CanonValue::keyword(a.id.to_string()),
@@ -136,7 +136,14 @@ pub fn run_kernel(
                                 CanonValue::keyword("assertion/result"),
                                 CanonValue::bool(a.result),
                             ),
-                        ])
+                        ];
+                        if let Some(reason) = a.reason {
+                            assertion.push((
+                                CanonValue::keyword("assertion/reason"),
+                                CanonValue::keyword(reason.to_string()),
+                            ));
+                        }
+                        CanonValue::map(assertion)
                     })
                     .collect(),
             ),
