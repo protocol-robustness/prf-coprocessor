@@ -239,7 +239,6 @@ fn fixture_proof_system(mode: SP1ProofMode) -> Result<&'static str, String> {
     }
 }
 
-
 fn assert_matches_vector_golden(
     vector_case: &Option<source_bound_entitlement_vectors::MaterializedVector>,
     public_values: &[u8],
@@ -268,7 +267,6 @@ fn print_source_identity(source: &serde_json::Value) {
         serde_json::to_string(source).expect("serialize source identity")
     );
 }
-
 
 #[cfg(test)]
 mod tests {
