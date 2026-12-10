@@ -23,10 +23,14 @@ fn norm_hash(h: &str) -> String {
 pub fn public_result_to_json(result: &PublicResult) -> Value {
     let mut assertions = Vec::new();
     for a in &result.assertions {
-        assertions.push(json!({
+        let mut assertion = json!({
             "assertion/id": a.id,
             "assertion/result": a.result,
-        }));
+        });
+        if let Some(reason) = a.reason {
+            assertion["assertion/reason"] = json!(reason);
+        }
+        assertions.push(assertion);
     }
 
     let mut m = Map::new();
